@@ -1,19 +1,39 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Source_Serif_4, Inter } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const sourceSerif4 = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  weight: "variable",
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "AgreganNews — Notícias verificadas",
+  title: "Prisma — agregador verificado",
   description:
-    "Agregador de notícias com fact-checking integrado e fontes de alta credibilidade.",
+    "Notícias verificadas de fontes confiáveis com fact-checking integrado e score de credibilidade.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-gray-50 text-gray-900">
+    <html lang="pt-BR">
+      <head>
+        <style>{`
+          :root {
+            --serif: ${sourceSerif4.style.fontFamily}, 'Source Serif Pro', Georgia, serif;
+            --sans: ${inter.style.fontFamily}, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+          }
+        `}</style>
+      </head>
+      <body className={`${sourceSerif4.variable} ${inter.variable}`}>
         {children}
       </body>
     </html>
